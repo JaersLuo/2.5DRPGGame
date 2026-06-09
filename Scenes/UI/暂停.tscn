@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://crtd0et3j7u6m"]
+
+[ext_resource type="Script" uid="uid://cr0caxt6nshxw" path="res://Scenes/UI/暂停.gd" id="1_5adrm"]
+[ext_resource type="FontFile" uid="uid://b6wh507b15atj" path="res://Art/fonts/纳米全大宋.ttf" id="1_6bsk4"]
+[ext_resource type="Texture2D" uid="uid://dt4re8vn6wow6" path="res://assets/570+图标-v1.0.3/1.用户界面/叉号_64px.png" id="2_apkkr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_apkkr"]
+bg_color = Color(0.5598894, 0.4200321, 0.21592605, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.972549, 0.7529412, 0.3764706, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+shadow_color = Color(0.1955451, 0.1955451, 0.19554508, 0.6)
+shadow_size = 3
+shadow_offset = Vector2(3.795, 3.77)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5adrm"]
+bg_color = Color(0.7058824, 0.26666668, 0.15686275, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.972549, 0.8156863, 0.47058824, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(0.21950102, 0.21950102, 0.21950102, 0.6)
+shadow_size = 2
+shadow_offset = Vector2(1.935, 2.005)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lchsg"]
+bg_color = Color(0.7058824, 0.26666668, 0.15686275, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.972549, 0.8156863, 0.47058824, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(0.21950102, 0.21950102, 0.21950102, 0.6)
+shadow_size = 2
+shadow_offset = Vector2(1.935, 2.005)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yt4p2"]
+bg_color = Color(0.7058824, 0.26666668, 0.15686275, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.972549, 0.8156863, 0.47058824, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(0.21950102, 0.21950102, 0.21950102, 0.6)
+shadow_size = 2
+shadow_offset = Vector2(1.935, 2.005)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3wc5e"]
+bg_color = Color(0.7058824, 0.26666668, 0.15686275, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.972549, 0.8156863, 0.47058824, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(0.21950102, 0.21950102, 0.21950102, 0.6)
+shadow_size = 2
+shadow_offset = Vector2(1.935, 2.005)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_48xt0"]
+bg_color = Color(0.7058824, 0.26666668, 0.15686275, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.972549, 0.8156863, 0.47058824, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(0.21950102, 0.21950102, 0.21950102, 0.6)
+shadow_size = 2
+shadow_offset = Vector2(1.935, 2.005)
+
+[node name="Control" type="Control" unique_id=717738861]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5adrm")
+
+[node name="Panel" type="Panel" parent="." unique_id=1341080077]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -96.0
+offset_right = 160.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_apkkr")
+
+[node name="Label" type="Label" parent="Panel" unique_id=1209457818]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -56.0
+offset_top = 18.0
+offset_right = 56.0
+offset_bottom = 58.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_6bsk4")
+theme_override_font_sizes/font_size = 28
+text = "你想要？"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="返回主页" type="Button" parent="Panel" unique_id=394792191]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -65.0
+offset_right = -15.0
+offset_bottom = -29.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_5adrm")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_5adrm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5adrm")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_lchsg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yt4p2")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_5adrm")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_5adrm")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_5adrm")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_5adrm")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_5adrm")
+theme_override_styles/focus = SubResource("StyleBoxFlat_5adrm")
+text = "返回主页"
+
+[node name="退出游戏" type="Button" parent="Panel" unique_id=2114709886]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -65.0
+offset_right = 97.0
+offset_bottom = -29.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_5adrm")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_5adrm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5adrm")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_3wc5e")
+theme_override_styles/hover = SubResource("StyleBoxFlat_48xt0")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_5adrm")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_5adrm")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_5adrm")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_5adrm")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_5adrm")
+theme_override_styles/focus = SubResource("StyleBoxFlat_5adrm")
+text = "退出游戏"
+
+[node name="关闭" type="Button" parent="Panel" unique_id=2069578602]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -34.5
+offset_top = 2.0
+offset_right = 37.5
+offset_bottom = 74.0
+grow_horizontal = 0
+scale = Vector2(0.46, 0.46)
+icon = ExtResource("2_apkkr")
+flat = true
+
+[connection signal="pressed" from="Panel/返回主页" to="." method="_on_返回主页_pressed"]
+[connection signal="pressed" from="Panel/退出游戏" to="." method="_on_退出游戏_pressed"]
+[connection signal="pressed" from="Panel/关闭" to="." method="_on_关闭_pressed"]

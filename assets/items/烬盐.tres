@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cgpdowiowlcud"]
+
+[ext_resource type="Script" uid="uid://b34pphqhtt564" path="res://Scripts/Inventory/item_data.gd" id="1_pwcnf"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pwcnf"]
+load_path = "res://.godot/imported/itemicons.png-5de0de6b345f14c9fd8fb93887b8fc45.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_adj0m"]
+resource_local_to_scene = true
+atlas = SubResource("CompressedTexture2D_pwcnf")
+region = Rect2(222, 128, 110, 110)
+
+[resource]
+script = ExtResource("1_pwcnf")
+id = "8"
+name = "烬盐"
+icon = SubResource("AtlasTexture_adj0m")
+description = "强化火属性武器，或作为高级提灯燃料的合成核心"
+metadata/_custom_type_script = "uid://b34pphqhtt564"

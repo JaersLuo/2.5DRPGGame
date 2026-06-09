@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://sdt3qn1amake"]
+
+[ext_resource type="PackedScene" uid="uid://c0ivd14trh5cm" path="res://Scenes/Stuff/2d_model_stuuf.tscn" id="1_vee23"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vee23"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_vee23"]
+viewport_path = NodePath("SubViewport")
+
+[node name="Stuff" type="StaticBody3D" unique_id=1826883787]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=536558896]
+shape = SubResource("BoxShape3D_vee23")
+debug_color = Color(0.4056523, 0.4683022, 1, 0.41960785)
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=489290935]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+shaded = true
+alpha_cut = 2
+texture = SubResource("ViewportTexture_vee23")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=47349993]
+transparent_bg = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(100, 100)
+
+[node name="2DModelStuuf" parent="SubViewport" unique_id=1952661993 instance=ExtResource("1_vee23")]

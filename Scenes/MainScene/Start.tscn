@@ -1,0 +1,300 @@
+[gd_scene format=3 uid="uid://cr5dch825mkr0"]
+
+[ext_resource type="Texture2D" uid="uid://clm7ralgowedj" path="res://Art/pictures/fm.png" id="1_2nghc"]
+[ext_resource type="Script" uid="uid://ddk0iteb0vvs5" path="res://Scripts/start.gd" id="1_vjojn"]
+[ext_resource type="Shader" uid="uid://qhus3cu1kvxw" path="res://Shaders/gosi.gdshader" id="2_bsp01"]
+[ext_resource type="FontFile" uid="uid://b6wh507b15atj" path="res://Art/fonts/纳米全大宋.ttf" id="3_vjojn"]
+[ext_resource type="AudioStream" uid="uid://o0bpjkmrl6cg" path="res://assets/Audios/yodguard-healing-magic-4-378668.mp3" id="5_qir1v"]
+[ext_resource type="Shader" uid="uid://dnbyffe3uyrnx" path="res://Shaders/guage.gdshader" id="6_wdciv"]
+[ext_resource type="Texture2D" uid="uid://bfee7cwu32twj" path="res://Art/pictures/full.svg" id="8_i2uvn"]
+[ext_resource type="Texture2D" uid="uid://iror1dhx77vx" path="res://Art/pictures/nonfull01.svg" id="8_w8gq5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ykh82"]
+shader = ExtResource("2_bsp01")
+shader_parameter/blur_amount = 1.0000000475
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vjojn"]
+bg_color = Color(0.58631945, 0.2934635, 0.1545046, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.972549, 0.8156863, 0.47058824, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(1.2861707, 0.943992, 0.2056066, 0.21176471)
+shadow_size = 52
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qir1v"]
+bg_color = Color(0.48007214, 0.2508741, 0.14261085, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.972549, 0.8156863, 0.47058824, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0.21950102, 0.21950102, 0.21950102, 0.6)
+shadow_size = 5
+shadow_offset = Vector2(1.935, 2.005)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ykh82"]
+bg_color = Color(0.76, 0.4380133, 0.2888, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.972549, 0.8156863, 0.47058824, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0.21950102, 0.21950102, 0.21950102, 0.6)
+shadow_size = 5
+shadow_offset = Vector2(1.935, 2.005)
+
+[sub_resource type="Animation" id="Animation_wdciv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HBoxContainer:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HBoxContainer/进度条:material:shader_parameter/progress")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.3750000178125]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HBoxContainer/Label:text")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["1%"]
+}
+
+[sub_resource type="Animation" id="Animation_qir1v"]
+resource_name = "visible"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HBoxContainer:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HBoxContainer/进度条:material:shader_parameter/progress")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.5, 0.8, 1.3333334, 1.6, 2.2, 2.3, 2.8, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.3750000178125, 0.550000026125, 0.550000026125, 0.62000002945, 0.62000002945, 0.70000003325, 0.70000003325, 0.8930000424175]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HBoxContainer/Label:text")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.5, 0.8, 1.59, 2.34, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": ["1%", "30%", "65%", "91%", "100%"]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("..")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"load_scene"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wdciv"]
+_data = {
+&"RESET": SubResource("Animation_wdciv"),
+&"visible": SubResource("Animation_qir1v")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7pq6l"]
+shader = ExtResource("6_wdciv")
+shader_parameter/tex2 = ExtResource("8_i2uvn")
+shader_parameter/progress = 0.3750000178125
+shader_parameter/smoothness = 0.02000000095
+
+[node name="Control" type="Control" unique_id=180841940]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vjojn")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1338514250]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_2nghc")
+expand_mode = 2
+stretch_mode = 6
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=458731358]
+material = SubResource("ShaderMaterial_ykh82")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="Button" type="Button" parent="." unique_id=263504537]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -97.75
+offset_top = -29.875
+offset_right = 97.75
+offset_bottom = 29.875
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_vjojn")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_vjojn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qir1v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ykh82")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_ykh82")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ykh82")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_ykh82")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ykh82")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_ykh82")
+theme_override_styles/focus = SubResource("StyleBoxFlat_ykh82")
+text = "进入游戏"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=550170267]
+stream = ExtResource("5_qir1v")
+volume_db = -10.0
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1376689100]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect2" unique_id=1482662521]
+libraries/ = SubResource("AnimationLibrary_wdciv")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect2" unique_id=132324693]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -78.0
+offset_right = 318.0
+grow_vertical = 0
+
+[node name="进度条" type="TextureRect" parent="ColorRect2/HBoxContainer" unique_id=1111824036]
+material = SubResource("ShaderMaterial_7pq6l")
+custom_minimum_size = Vector2(232.835, 74.865)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture = ExtResource("8_w8gq5")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="ColorRect2/HBoxContainer" unique_id=205544020]
+custom_minimum_size = Vector2(93.78, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("3_vjojn")
+theme_override_font_sizes/font_size = 15
+text = "1%"
+
+[node name="Label2" type="Label" parent="ColorRect2/HBoxContainer" unique_id=1458959570]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("3_vjojn")
+theme_override_font_sizes/font_size = 15
+text = "加载中..."
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

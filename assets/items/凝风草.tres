@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dsa2amlf3b6gi"]
+
+[ext_resource type="Script" uid="uid://b34pphqhtt564" path="res://Scripts/Inventory/item_data.gd" id="1_fwb8k"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fwb8k"]
+load_path = "res://.godot/imported/itemicons.png-5de0de6b345f14c9fd8fb93887b8fc45.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jnrjk"]
+resource_local_to_scene = true
+atlas = SubResource("CompressedTexture2D_fwb8k")
+region = Rect2(112, 128, 110, 110)
+
+[resource]
+script = ExtResource("1_fwb8k")
+id = "7"
+name = "凝风草"
+icon = SubResource("AtlasTexture_jnrjk")
+description = "饮用后10秒内移速↑，但耐力恢复暂时减缓"
+metadata/_custom_type_script = "uid://b34pphqhtt564"

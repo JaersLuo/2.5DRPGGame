@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://i7tm1km3w7ww"]
+
+[ext_resource type="Script" uid="uid://b68xonfvkq0rp" path="res://Scripts/Inventory/floating_item_notification.gd" id="1_cysft"]
+[ext_resource type="FontFile" uid="uid://b6wh507b15atj" path="res://Art/fonts/纳米全大宋.ttf" id="2_k8qjg"]
+[ext_resource type="Texture2D" uid="uid://w5n61uja7n3o" path="res://assets/icon/Item_atlas_texture.tres" id="3_jnu8v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k8qjg"]
+bg_color = Color(0.4982562, 0.21312967, 0.20139644, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.972549, 0.8156863, 0.47058824, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0.8117647, 0.68235296, 0.2509804, 0.25882354)
+shadow_size = 100
+
+[node name="Notification" type="Control" unique_id=1982510789]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_cysft")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2047480545]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_top = -32.0
+offset_right = 88.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_k8qjg")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=798436572]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/HBoxContainer" unique_id=804974633]
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+texture = ExtResource("3_jnu8v")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer" unique_id=1109907846]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_k8qjg")
+theme_override_font_sizes/font_size = 25
+text = "夜风提灯 ×1"
+
+[node name="Label" type="Label" parent="." unique_id=1967031355]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -115.0
+offset_top = -67.0
+offset_right = -49.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_k8qjg")
+theme_override_font_sizes/font_size = 23
+text = "获得："

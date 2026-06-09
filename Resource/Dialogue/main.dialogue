@@ -1,0 +1,36 @@
+#~ start
+#Nathan: [[Hi|Hello|Howdy]], this is some dialogue.
+#Nathan: Here are some choices.
+#- First one
+#	Nathan: You picked the first one.
+#- Second one
+#	Nathan: You picked the second one.
+#- Start again => start
+#- End the conversation => END
+#Nathan: For more information see the online documentation.
+#=> END
+#
+
+~ start
+守夜人·西蒙: 你好啊, 旅人，你靴底的泥还没干。是刚从‘沉木谷’出来，还是正要进去？ [#voice=uid://5v4e3a0gefo4]
+请选择你的选项:
+- [A] 我走的是旧商道。谷里的路被塌方封了。 
+	玩家 旅人: 我走的是旧商道。谷里的路被塌方封了。  [#voice=uid://deq5asdyxa5mp]
+	守夜人·西蒙: 塌方？那是三个月前的事了。 [#voice=uid://c8qukinvrw7xk]
+	守夜人·西蒙: 如今拦在谷口的不是落石，是‘拾荒者’的营寨。他们不收钱，只收‘过路的记忆’。  [#voice=uid://c0pucvx63xjil]
+	守夜人·西蒙: 若你真要穿过去，带上这个。 [#voice=uid://caxwvu3n4gv31]
+	$> Inventory.add_item("1",1)
+	守夜人·西蒙: 灯灭之前，你能看清陷阱。灯灭之后……就别回头。  [#voice=uid://woh60ukufkc8]
+	
+- [B] 我来找避风的营地。听说这里有守夜人留的火种。
+	守夜人·西蒙: 火种……倒是个诚实的说法。它不是留给路人的，是留给‘愿意添柴的人’。 [#voice=uid://dcjls4th54gte]
+	守夜人·西蒙: 坐下吧。添一把干苔，火就不会灭。但记住，火光照亮的只有方圆三步。三步之外的黑影，你得自己盯着。 [#voice=uid://1a761odorh0q]
+	守夜人·西蒙: 天亮前别走北坡。拾荒者的斥候会在雾散时巡视。若你执意要走……明早篝火灰里会留半截铁钉。那是‘安全通道’的标记。 [#voice=uid://c3uf0en405rh1]
+	玩家 旅人: 我添柴，也守夜。天亮后，铁钉我收下了。 [#voice=uid://ckcu657n3dpcr]
+
+- [C] ……与你无关。 
+	守夜人·西蒙: 风会记住这句话，雪不会。 [#voice=uid://ou1v78f0xc43]
+	守夜人·西蒙: 北边的路不认态度，只认脚印。你既然连名字都不愿留，我也就不送客了。 [#voice=uid://cvyx4sxsbfua1]
+	守夜人·西蒙: 火堆在左，陷阱在右。走哪条，你自己掂量。若踩响了枯骨哨……别喊我的名字。 [#voice=uid://w0fflpeee4ry]
+
+=> END

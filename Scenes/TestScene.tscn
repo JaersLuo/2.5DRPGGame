@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://c6lxg87pfh6dk"]
+
+[ext_resource type="Script" uid="uid://cddg1xr5hye1d" path="res://addons/MarchingSquaresTerrain/algorithm/terrain/marching_squares_terrain.gd" id="1_okq71"]
+[ext_resource type="Script" uid="uid://cql4d8s5t5xcx" path="res://addons/MarchingSquaresTerrain/algorithm/terrain/marching_squares_terrain_chunk.gd" id="2_wosnj"]
+[ext_resource type="Script" uid="uid://22l7ysgniux3" path="res://addons/MarchingSquaresTerrain/algorithm/grass/marching_squares_grass_planter.gd" id="3_t3l2h"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_okq71"]
+sky_top_color = Color(0.317136, 0.52951753, 0.8740615, 1)
+sky_horizon_color = Color(0.5971348, 0.66570663, 0.763336, 1)
+ground_bottom_color = Color(0.046289757, 0.10819543, 0.15416884, 1)
+ground_horizon_color = Color(0.5971348, 0.66570663, 0.763336, 1)
+
+[sub_resource type="Sky" id="Sky_d5g0u"]
+sky_material = SubResource("ProceduralSkyMaterial_okq71")
+
+[sub_resource type="Environment" id="Environment_wosnj"]
+background_mode = 2
+sky = SubResource("Sky_d5g0u")
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+glow_bloom = 0.11
+fog_mode = 1
+fog_density = 1.0
+adjustment_enabled = true
+
+[node name="Node3D" type="Node3D" unique_id=429905624]
+
+[node name="MarchingSquaresTerrain" type="Node3D" parent="." unique_id=1771483520]
+script = ExtResource("1_okq71")
+data_directory = "res://Scenes/node_3d_TerrainData/MarchingSquaresTerrain_c3aa38b4"
+_storage_initialized = true
+metadata/_custom_type_script = "uid://cddg1xr5hye1d"
+
+[node name="Chunk (-1, 0)" type="MeshInstance3D" parent="MarchingSquaresTerrain" unique_id=421208821 node_paths=PackedStringArray("terrain_system")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 0, 0)
+script = ExtResource("2_wosnj")
+terrain_system = NodePath("..")
+chunk_coords = Vector2i(-1, 0)
+
+[node name="GrassPlanter" type="MultiMeshInstance3D" parent="MarchingSquaresTerrain/Chunk (-1, 0)" unique_id=1155707020]
+cast_shadow = 0
+script = ExtResource("3_t3l2h")
+
+[node name="Chunk (0, 0)" type="MeshInstance3D" parent="MarchingSquaresTerrain" unique_id=141463357 node_paths=PackedStringArray("terrain_system")]
+script = ExtResource("2_wosnj")
+terrain_system = NodePath("..")
+
+[node name="GrassPlanter" type="MultiMeshInstance3D" parent="MarchingSquaresTerrain/Chunk (0, 0)" unique_id=1476699123]
+cast_shadow = 0
+script = ExtResource("3_t3l2h")
+
+[node name="Chunk (0, -1)" type="MeshInstance3D" parent="MarchingSquaresTerrain" unique_id=1603384765 node_paths=PackedStringArray("terrain_system")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -64)
+script = ExtResource("2_wosnj")
+terrain_system = NodePath("..")
+chunk_coords = Vector2i(0, -1)
+
+[node name="GrassPlanter" type="MultiMeshInstance3D" parent="MarchingSquaresTerrain/Chunk (0, -1)" unique_id=645317359]
+cast_shadow = 0
+script = ExtResource("3_t3l2h")
+
+[node name="Chunk (-1, -1)" type="MeshInstance3D" parent="MarchingSquaresTerrain" unique_id=36323458 node_paths=PackedStringArray("terrain_system")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 0, -64)
+script = ExtResource("2_wosnj")
+terrain_system = NodePath("..")
+chunk_coords = Vector2i(-1, -1)
+
+[node name="GrassPlanter" type="MultiMeshInstance3D" parent="MarchingSquaresTerrain/Chunk (-1, -1)" unique_id=614709021]
+cast_shadow = 0
+script = ExtResource("3_t3l2h")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1628641253]
+transform = Transform3D(1, 0, 0, 0, 0.6071817, 0.794563, 0, -0.794563, 0.6071817, 0, 23.604122, 51.78384)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1309379455]
+environment = SubResource("Environment_wosnj")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=534614231]
+transform = Transform3D(0.25544575, -0.76703256, 0.5885648, 0, 0.6087614, 0.7933533, -0.9668234, -0.20265873, 0.15550552, 0, 0, 0)
+light_color = Color(0.9893822, 0.8454777, 0.39260343, 1)
+light_energy = 1.889
+shadow_enabled = true
+shadow_blur = 0.0

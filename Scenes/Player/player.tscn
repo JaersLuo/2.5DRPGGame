@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://0ut3h3xixp7u"]
+
+[ext_resource type="Script" uid="uid://c0lof51amtrr" path="res://Scripts/player.gd" id="1_uvnfx"]
+[ext_resource type="PackedScene" uid="uid://c0tg5dhs6dcff" path="res://Scenes/Player/2d_model.tscn" id="2_a3d8c"]
+[ext_resource type="CameraAttributesPractical" uid="uid://dtn8gs27g7cdr" path="res://assets/摄像机效果/new_camera_attributes_practical.tres" id="2_xpcdj"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uvnfx"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_a3d8c"]
+viewport_path = NodePath("SubViewport")
+
+[node name="Player" type="CharacterBody3D" unique_id=1918016100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("1_uvnfx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1702448799]
+shape = SubResource("CapsuleShape3D_uvnfx")
+debug_color = Color(0.9227294, 5.4002703e-05, 0.6883264, 0.41960785)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=1881676911]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0.6603693, 0)
+spring_length = 3.5
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=630060084]
+attributes = ExtResource("2_xpcdj")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1183750833]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, -0.5158559, 0.0718394)
+billboard = 1
+shaded = true
+alpha_cut = 2
+texture = SubResource("ViewportTexture_a3d8c")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1032023745]
+transparent_bg = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(300, 300)
+
+[node name="2DModel" parent="SubViewport" unique_id=653443617 instance=ExtResource("2_a3d8c")]

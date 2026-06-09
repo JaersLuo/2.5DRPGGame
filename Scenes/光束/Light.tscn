@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dypa1efvya0xs"]
+
+[ext_resource type="Texture2D" uid="uid://c2a5jcdml7efw" path="res://assets/Beam01.png" id="1_tf1gi"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vm2f1"]
+emission_shape_scale = Vector3(3, 3, 3)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 0.09999776
+linear_accel_max = 0.49999776
+radial_accel_min = 0.09999776
+radial_accel_max = 0.49999776
+scale_max = 5.0
+turbulence_enabled = true
+turbulence_noise_strength = 0.0
+turbulence_noise_scale = 3.125
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x7w7i"]
+transparency = 1
+blend_mode = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.9137255, 0.85882354, 0.63529414, 0.078431375)
+albedo_texture = ExtResource("1_tf1gi")
+
+[sub_resource type="QuadMesh" id="QuadMesh_05ffj"]
+material = SubResource("StandardMaterial3D_x7w7i")
+size = Vector2(10, 0.1)
+
+[node name="LightLines" type="Node3D" unique_id=1911198604]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1887413435]
+amount = 20
+lifetime = 5.0
+interp_to_end = 1.0
+randomness = 0.12
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_vm2f1")
+draw_pass_1 = SubResource("QuadMesh_05ffj")

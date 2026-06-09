@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c0ivd14trh5cm"]
+
+[ext_resource type="Texture2D" uid="uid://b6pv6s2y6vfnk" path="res://icon.svg" id="1_vs6jr"]
+
+[node name="2DModelStuuf" type="Node2D" unique_id=1952661993]
+
+[node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1987788921]
+custom_minimum_size = Vector2(100, 100)
+offset_right = 40.0
+offset_bottom = 40.0
+border_width = 5.0
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1484588473]
+position = Vector2(50.000004, 50.000004)
+scale = Vector2(0.74218756, 0.74218756)
+texture = ExtResource("1_vs6jr")

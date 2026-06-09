@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dek2dqaebv2gh"]
+
+[ext_resource type="Script" uid="uid://b34pphqhtt564" path="res://Scripts/Inventory/item_data.gd" id="1_cw64s"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cw64s"]
+load_path = "res://.godot/imported/itemicons.png-5de0de6b345f14c9fd8fb93887b8fc45.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nt8ri"]
+resource_local_to_scene = true
+atlas = SubResource("CompressedTexture2D_cw64s")
+region = Rect2(2, 18, 110, 110)
+
+[resource]
+script = ExtResource("1_cw64s")
+id = "1"
+name = "夜风提灯"
+icon = SubResource("AtlasTexture_nt8ri")
+description = "降低自身脚步声与敌对生物警戒范围30%，适合潜行与侦查。"
+metadata/_custom_type_script = "uid://b34pphqhtt564"

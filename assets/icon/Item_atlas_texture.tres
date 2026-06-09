@@ -1,0 +1,9 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://w5n61uja7n3o"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ww7e5"]
+load_path = "res://.godot/imported/itemicons.png-5de0de6b345f14c9fd8fb93887b8fc45.ctex"
+
+[resource]
+resource_local_to_scene = true
+atlas = SubResource("CompressedTexture2D_ww7e5")
+region = Rect2(222, 18, 110, 110)

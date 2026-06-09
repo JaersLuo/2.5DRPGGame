@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dea5umhxj46fg"]
+
+[ext_resource type="Script" uid="uid://b34pphqhtt564" path="res://Scripts/Inventory/item_data.gd" id="1_b1w03"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_b1w03"]
+load_path = "res://.godot/imported/itemicons.png-5de0de6b345f14c9fd8fb93887b8fc45.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m5agv"]
+atlas = SubResource("CompressedTexture2D_b1w03")
+region = Rect2(112, 18, 110, 110)
+
+[resource]
+script = ExtResource("1_b1w03")
+id = "2"
+name = "守夜人余烬"
+icon = SubResource("AtlasTexture_m5agv")
+description = "全元素抗性+20%，免疫致盲/恐惧/精神干扰，普攻附带微量灼烧；期间若生命值归零，触发“守夜回响”**原地以40%生命复苏（每场战斗限1次）。"
+metadata/_custom_type_script = "uid://b34pphqhtt564"

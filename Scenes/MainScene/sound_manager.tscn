@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cn5txlpqvyfje"]
+
+[ext_resource type="Script" uid="uid://c3b52b3bpp3si" path="res://Scripts/sound_manager.gd" id="1_s8qc8"]
+[ext_resource type="AudioStream" uid="uid://bchtj5bnga827" path="res://assets/Audios/the_mountain-quiet-documentary-380678.mp3" id="2_nt84x"]
+[ext_resource type="AudioStream" uid="uid://bufwy17ft1pp0" path="res://assets/Audios/walksound.mp3" id="3_d3ykf"]
+[ext_resource type="AudioStream" uid="uid://bes81skkqvxip" path="res://assets/Audios/eryliaa-cuckoo-wind-and-crickets-for-deep-relaxation-438061.mp3" id="3_s21ul"]
+[ext_resource type="AudioStream" uid="uid://o0bpjkmrl6cg" path="res://assets/Audios/yodguard-healing-magic-4-378668.mp3" id="5_wfowu"]
+
+[node name="SoundManager" type="Node" unique_id=796986769 node_paths=PackedStringArray("MusicPlayer", "SoundPlayer", "EnvPlayer", "GetStmPlayer")]
+script = ExtResource("1_s8qc8")
+MusicPlayer = NodePath("MusicAudio")
+SoundPlayer = NodePath("WalkSoundAudio")
+EnvPlayer = NodePath("EnvAudio")
+GetStmPlayer = NodePath("GetStmAudio")
+
+[node name="MusicAudio" type="AudioStreamPlayer" parent="." unique_id=1030354193]
+stream = ExtResource("2_nt84x")
+volume_db = -10.0
+parameters/looping = true
+
+[node name="WalkSoundAudio" type="AudioStreamPlayer" parent="." unique_id=1729876270]
+stream = ExtResource("3_d3ykf")
+parameters/looping = true
+
+[node name="EnvAudio" type="AudioStreamPlayer" parent="." unique_id=1352307663]
+stream = ExtResource("3_s21ul")
+volume_db = -8.0
+parameters/looping = true
+
+[node name="GetStmAudio" type="AudioStreamPlayer" parent="." unique_id=1030780487]
+stream = ExtResource("5_wfowu")
+volume_db = -10.0

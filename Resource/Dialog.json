@@ -1,0 +1,11 @@
+[
+	{"name":"守夜人·科尔","isplayer":false,"content":"风从北边来……带着铁锈和旧雪的味道。旅人，你靴底的泥还没干。是刚从‘沉木谷’出来，还是正要进去？"},
+	{"name":"CHOICE","isplayer":true,"content":["[A] 我走的是旧商道。谷里的路被塌方封了。","[B] 我来找避风的营地。听说这里有守夜人留的火种。","[C] ……与你无关。"]},
+	{"name":"","isplayer":false,"content":""},
+	{"name":"","isplayer":true,"content":""},
+	{"name":"","isplayer":false,"content":""},
+	{"name":"","isplayer":true,"content":""},
+	{"name":"","isplayer":true,"content":""},
+	{"name":"","isplayer":true,"content":""},
+	{"name":"","isplayer":true,"content":""}
+]

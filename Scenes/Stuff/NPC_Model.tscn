@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://ct6mvtqo5gts4"]
+
+[ext_resource type="Texture2D" uid="uid://b6pv6s2y6vfnk" path="res://icon.svg" id="1_7yxkh"]
+[ext_resource type="Texture2D" uid="uid://erred3y2a4lw" path="res://Art/角色/Character Animation Pack/idle/1.png" id="2_4n407"]
+[ext_resource type="Texture2D" uid="uid://cqrwapsbyiuvg" path="res://Art/角色/Character Animation Pack/idle/2.png" id="3_vm2kw"]
+[ext_resource type="Texture2D" uid="uid://cdva2qk4hkof7" path="res://Art/角色/Character Animation Pack/idle/3.png" id="4_ijo1i"]
+[ext_resource type="Texture2D" uid="uid://dr5syw0a81igq" path="res://Art/角色/Character Animation Pack/idle/4.png" id="5_ujtw8"]
+[ext_resource type="Texture2D" uid="uid://dssr0swad7sdt" path="res://Art/角色/Character Animation Pack/idle/5.png" id="6_mwc62"]
+[ext_resource type="Texture2D" uid="uid://cjs6e5c23mlss" path="res://Art/角色/Pack_Character_02/Idle_Png/Idle_01.png" id="7_t33ne"]
+[ext_resource type="Texture2D" uid="uid://biqv5gpy6kjfg" path="res://Art/角色/Pack_Character_02/Idle_Png/Idle_02.png" id="8_2fq6v"]
+[ext_resource type="Texture2D" uid="uid://c3etwa6og58wr" path="res://Art/角色/Pack_Character_02/Idle_Png/Idle_03.png" id="9_q44cy"]
+[ext_resource type="Texture2D" uid="uid://c3yf586myb726" path="res://Art/角色/Pack_Character_02/Idle_Png/Idle_04.png" id="10_ct2sr"]
+[ext_resource type="Texture2D" uid="uid://bf7q2okvdlgh1" path="res://Art/角色/Pack_Character_02/Idle_Png/Idle_05.png" id="11_x3ghe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t33ne"]
+atlas = ExtResource("2_4n407")
+region = Rect2(0, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2fq6v"]
+atlas = ExtResource("3_vm2kw")
+region = Rect2(0, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q44cy"]
+atlas = ExtResource("4_ijo1i")
+region = Rect2(0, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ct2sr"]
+atlas = ExtResource("5_ujtw8")
+region = Rect2(0, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3ghe"]
+atlas = ExtResource("6_mwc62")
+region = Rect2(0, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eh2e8"]
+atlas = ExtResource("7_t33ne")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m2qyk"]
+atlas = ExtResource("8_2fq6v")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3wgr"]
+atlas = ExtResource("9_q44cy")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vhc7b"]
+atlas = ExtResource("10_ct2sr")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_38w8j"]
+atlas = ExtResource("11_x3ghe")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eh2e8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t33ne")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2fq6v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q44cy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ct2sr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3ghe")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eh2e8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m2qyk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a3wgr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vhc7b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_38w8j")
+}],
+"loop": true,
+"name": &"test",
+"speed": 5.0
+}]
+
+[node name="2DModelStuuf" type="Node2D" unique_id=1952661993]
+
+[node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1987788921]
+custom_minimum_size = Vector2(200, 200)
+offset_right = 40.0
+offset_bottom = 40.0
+border_width = 5.0
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1484588473]
+visible = false
+position = Vector2(99, 99.00001)
+scale = Vector2(0.74218756, 0.74218756)
+texture = ExtResource("1_7yxkh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2055757959]
+position = Vector2(101, 104)
+scale = Vector2(0.29562503, 0.29562503)
+sprite_frames = SubResource("SpriteFrames_eh2e8")
+autoplay = "default"
+frame_progress = 0.4888013
+flip_h = true

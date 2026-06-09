@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://d4h6r10p8gsq8"]
+
+[ext_resource type="StyleBox" uid="uid://d2d4vk8t3y3dp" path="res://Scenes/UI/new_style_box_flat.tres" id="1_40bps"]
+[ext_resource type="Script" uid="uid://bgj3yuwppnlgt" path="res://Scripts/Inventory/item_slot.gd" id="1_pb2la"]
+[ext_resource type="Texture2D" uid="uid://w5n61uja7n3o" path="res://assets/icon/Item_atlas_texture.tres" id="2_i53lo"]
+
+[node name="Slot" type="PanelContainer" unique_id=955993739]
+custom_minimum_size = Vector2(64, 64)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = ExtResource("1_40bps")
+script = ExtResource("1_pb2la")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1131636838]
+layout_mode = 2
+texture = ExtResource("2_i53lo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="." unique_id=1517404455]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 16
+text = "2"

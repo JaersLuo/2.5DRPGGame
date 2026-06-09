@@ -1,0 +1,217 @@
+[gd_scene format=3 uid="uid://bvx84f5ysj22h"]
+
+[ext_resource type="StyleBox" uid="uid://76r0rr07r1p2" path="res://Scenes/UI/uni_style_box_flat.tres" id="1_2vpnb"]
+[ext_resource type="Script" uid="uid://di06faxgrfkt7" path="res://Scenes/UI/setting_panel.gd" id="1_8si5t"]
+[ext_resource type="Texture2D" uid="uid://dt4re8vn6wow6" path="res://assets/570+图标-v1.0.3/1.用户界面/叉号_64px.png" id="1_yj6yb"]
+[ext_resource type="FontFile" uid="uid://b6wh507b15atj" path="res://Art/fonts/纳米全大宋.ttf" id="1_yvmny"]
+
+[node name="SettingPanel" type="Control" unique_id=974679536]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8si5t")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=391407840]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("1_2vpnb")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=498252629]
+layout_mode = 2
+
+[node name="UpMargin" type="MarginContainer" parent="PanelContainer/VBoxContainer" unique_id=774084574]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 9
+
+[node name="UpHbox" type="HBoxContainer" parent="PanelContainer/VBoxContainer/UpMargin" unique_id=1697764272]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="GameSettingLabel" type="Label" parent="PanelContainer/VBoxContainer/UpMargin/UpHbox" unique_id=256394762]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_yvmny")
+theme_override_font_sizes/font_size = 35
+text = "游戏设置"
+
+[node name="CloseButton" type="Button" parent="PanelContainer/VBoxContainer/UpMargin/UpHbox" unique_id=1498670774]
+layout_mode = 2
+icon = ExtResource("1_yj6yb")
+flat = true
+
+[node name="DownMargin" type="MarginContainer" parent="PanelContainer/VBoxContainer" unique_id=1907189342]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/DownMargin" unique_id=1691045456]
+layout_mode = 2
+
+[node name="音量" type="VBoxContainer" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer" unique_id=1071814663]
+layout_mode = 2
+
+[node name="音乐大小" type="MarginContainer" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/音量" unique_id=540445505]
+layout_mode = 2
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/音量/音乐大小" unique_id=1242396127]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/音量/音乐大小/HBoxContainer" unique_id=1673521471]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_yvmny")
+theme_override_font_sizes/font_size = 21
+text = "音乐音量："
+
+[node name="HSlider" type="HSlider" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/音量/音乐大小/HBoxContainer" unique_id=317302812]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 0.5
+
+[node name="NumLabel" type="Label" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/音量/音乐大小/HBoxContainer" unique_id=973603454]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_yvmny")
+text = "50%"
+horizontal_alignment = 2
+
+[node name="音效大小" type="MarginContainer" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/音量" unique_id=872554976]
+layout_mode = 2
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/音量/音效大小" unique_id=957245191]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/音量/音效大小/HBoxContainer2" unique_id=1928841519]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_yvmny")
+theme_override_font_sizes/font_size = 21
+text = "音效音量："
+
+[node name="HSlider" type="HSlider" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/音量/音效大小/HBoxContainer2" unique_id=1521290650]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 0.5
+
+[node name="NumLabel" type="Label" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/音量/音效大小/HBoxContainer2" unique_id=2064245160]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_yvmny")
+text = "50%"
+horizontal_alignment = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer" unique_id=1258475441]
+layout_mode = 2
+
+[node name="草密度" type="MarginContainer" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/VBoxContainer2" unique_id=1410118151]
+layout_mode = 2
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/VBoxContainer2/草密度" unique_id=781578361]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/VBoxContainer2/草密度/HBoxContainer" unique_id=2064911718]
+custom_minimum_size = Vector2(101, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_yvmny")
+theme_override_font_sizes/font_size = 21
+text = "草密度："
+
+[node name="HSlider" type="HSlider" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/VBoxContainer2/草密度/HBoxContainer" unique_id=2077561332]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="NumLabel" type="Label" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/VBoxContainer2/草密度/HBoxContainer" unique_id=1902767837]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_yvmny")
+text = "100%"
+horizontal_alignment = 2
+
+[node name="阴影" type="MarginContainer" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/VBoxContainer2" unique_id=515408551]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/VBoxContainer2/阴影" unique_id=2056724536]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/VBoxContainer2/阴影/HBoxContainer" unique_id=1637619470]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_yvmny")
+theme_override_font_sizes/font_size = 21
+text = "阴影开关："
+
+[node name="CheckButton" type="CheckButton" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/VBoxContainer2/阴影/HBoxContainer" unique_id=1750264025]
+custom_minimum_size = Vector2(60, 50)
+layout_mode = 2
+button_pressed = true
+
+[node name="垂直同步" type="MarginContainer" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/VBoxContainer2" unique_id=1438796757]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/VBoxContainer2/垂直同步" unique_id=1905601224]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/VBoxContainer2/垂直同步/HBoxContainer" unique_id=1764027625]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_yvmny")
+theme_override_font_sizes/font_size = 21
+text = "垂直同步："
+
+[node name="CheckButton" type="CheckButton" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/VBoxContainer2/垂直同步/HBoxContainer" unique_id=1978766274]
+custom_minimum_size = Vector2(60, 50)
+layout_mode = 2
+
+[node name="抗锯齿" type="MarginContainer" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/VBoxContainer2" unique_id=690687407]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/VBoxContainer2/抗锯齿" unique_id=1894352510]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/VBoxContainer2/抗锯齿/HBoxContainer" unique_id=237567079]
+custom_minimum_size = Vector2(101, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_yvmny")
+theme_override_font_sizes/font_size = 21
+text = "抗锯齿："
+
+[node name="CheckButton" type="CheckButton" parent="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/VBoxContainer2/抗锯齿/HBoxContainer" unique_id=907701586]
+custom_minimum_size = Vector2(60, 50)
+layout_mode = 2
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/UpMargin/UpHbox/CloseButton" to="." method="_on_close_button_pressed_closepanel"]
+[connection signal="value_changed" from="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/音量/音乐大小/HBoxContainer/HSlider" to="." method="_on_h_slider_value_changed_music"]
+[connection signal="value_changed" from="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/音量/音效大小/HBoxContainer2/HSlider" to="." method="_on_h_slider_value_changed_sound"]
+[connection signal="value_changed" from="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/VBoxContainer2/草密度/HBoxContainer/HSlider" to="." method="_on_h_slider_value_changed_grass"]
+[connection signal="toggled" from="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/VBoxContainer2/阴影/HBoxContainer/CheckButton" to="." method="_on_check_button_toggled"]
+[connection signal="toggled" from="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/VBoxContainer2/垂直同步/HBoxContainer/CheckButton" to="." method="_on_check_button_toggled_cztb"]
+[connection signal="toggled" from="PanelContainer/VBoxContainer/DownMargin/VBoxContainer/VBoxContainer2/抗锯齿/HBoxContainer/CheckButton" to="." method="_on_check_button_toggled_kjc"]

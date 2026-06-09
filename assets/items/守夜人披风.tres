@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dl1annqnbf1ga"]
+
+[ext_resource type="Script" uid="uid://b34pphqhtt564" path="res://Scripts/Inventory/item_data.gd" id="1_a5bsi"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_a5bsi"]
+load_path = "res://.godot/imported/itemicons.png-5de0de6b345f14c9fd8fb93887b8fc45.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fl4l0"]
+resource_local_to_scene = true
+atlas = SubResource("CompressedTexture2D_a5bsi")
+region = Rect2(332, 18, 110, 110)
+
+[resource]
+script = ExtResource("1_a5bsi")
+id = "4"
+name = "守夜人披风"
+icon = SubResource("AtlasTexture_fl4l0")
+description = "夜间潜行成功率↑，免疫基础寒冷与风雪debuff"
+metadata/_custom_type_script = "uid://b34pphqhtt564"

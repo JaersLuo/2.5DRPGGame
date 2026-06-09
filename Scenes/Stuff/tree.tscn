@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://4fyqk7kn3afw"]
+
+[ext_resource type="Texture2D" uid="uid://tw0tc516a7tc" path="res://Art/tree/frame_00001_chroma.png" id="1_yuxua"]
+[ext_resource type="Texture2D" uid="uid://cct3xw8tghc0h" path="res://Art/tree/frame_00002_chroma.png" id="2_7a5t7"]
+[ext_resource type="Texture2D" uid="uid://bsrgrh08edqg8" path="res://Art/tree/frame_00003_chroma.png" id="3_1ut2y"]
+[ext_resource type="Texture2D" uid="uid://c3hwkmnnyh5sl" path="res://Art/tree/frame_00004_chroma.png" id="4_ca0pt"]
+[ext_resource type="Texture2D" uid="uid://b2uko44ge550e" path="res://Art/tree/frame_00005_chroma.png" id="5_65a7f"]
+[ext_resource type="Texture2D" uid="uid://cds3iirbjh4ph" path="res://Art/tree/frame_00006_chroma.png" id="6_iw8w7"]
+[ext_resource type="Texture2D" uid="uid://bonew7h4wdu0s" path="res://Art/tree/frame_00007_chroma.png" id="7_m5bwp"]
+[ext_resource type="Texture2D" uid="uid://btlthay571sn3" path="res://Art/tree/frame_00008_chroma.png" id="8_lr5c7"]
+[ext_resource type="Texture2D" uid="uid://dbxoncssg5cxa" path="res://Art/tree/frame_00009_chroma.png" id="9_vwv0t"]
+[ext_resource type="Texture2D" uid="uid://bsnrxsgr2by2x" path="res://Art/tree/frame_00010_chroma.png" id="10_oi0ik"]
+[ext_resource type="Texture2D" uid="uid://mtfvrocaijss" path="res://Art/tree/frame_00011_chroma.png" id="11_sh8ce"]
+[ext_resource type="Texture2D" uid="uid://cxekq2pimn153" path="res://Art/tree/frame_00012_chroma.png" id="12_feqfp"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b5i4d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_yuxua")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_7a5t7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_1ut2y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ca0pt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_65a7f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_iw8w7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_m5bwp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_lr5c7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_vwv0t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_oi0ik")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_sh8ce")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_feqfp")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="Sprite3D" type="AnimatedSprite3D" unique_id=1895413040]
+billboard = 2
+shaded = true
+alpha_cut = 2
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_b5i4d")
+autoplay = "default"
+frame_progress = 0.7674447

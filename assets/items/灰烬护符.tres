@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://d1e0h8hihnjyi"]
+
+[ext_resource type="Script" uid="uid://b34pphqhtt564" path="res://Scripts/Inventory/item_data.gd" id="1_xb4ha"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xb4ha"]
+load_path = "res://.godot/imported/itemicons.png-5de0de6b345f14c9fd8fb93887b8fc45.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbyf6"]
+resource_local_to_scene = true
+atlas = SubResource("CompressedTexture2D_xb4ha")
+region = Rect2(552, 18, 110, 110)
+
+[resource]
+script = ExtResource("1_xb4ha")
+id = "6"
+name = "灰烬护符"
+icon = SubResource("AtlasTexture_wbyf6")
+description = "受到致命伤害时消耗“余烬”次数，原地复活并清除负面状态"
+metadata/_custom_type_script = "uid://b34pphqhtt564"

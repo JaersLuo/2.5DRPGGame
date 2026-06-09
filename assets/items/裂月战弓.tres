@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://uwvyfwrcdkg1"]
+
+[ext_resource type="Script" uid="uid://b34pphqhtt564" path="res://Scripts/Inventory/item_data.gd" id="1_vs0wi"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vs0wi"]
+load_path = "res://.godot/imported/itemicons.png-5de0de6b345f14c9fd8fb93887b8fc45.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xxphp"]
+resource_local_to_scene = true
+atlas = SubResource("CompressedTexture2D_vs0wi")
+region = Rect2(442, 18, 110, 110)
+
+[resource]
+script = ExtResource("1_vs0wi")
+id = "5"
+name = "裂月战弓"
+icon = SubResource("AtlasTexture_xxphp")
+description = "蓄力射击可穿透直线目标，箭矢轨迹带风鸣特效"
+metadata/_custom_type_script = "uid://b34pphqhtt564"

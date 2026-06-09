@@ -1,0 +1,316 @@
+[gd_scene format=3 uid="uid://caa0gvbwnc4yj"]
+
+[ext_resource type="PackedScene" uid="uid://0ut3h3xixp7u" path="res://Scenes/Player/player.tscn" id="1_7rkev"]
+[ext_resource type="Texture2D" uid="uid://b1lxrht4nowjj" path="res://assets/HDRI/qwantani_dusk_2_puresky_2k.hdr" id="1_abpp1"]
+[ext_resource type="PackedScene" uid="uid://c742pbp3gee7" path="res://Scenes/Stuff/NPC.tscn" id="2_d5g0u"]
+[ext_resource type="PackedScene" uid="uid://d1mp2q1u3utp4" path="res://Scenes/UI/inventory_ui.tscn" id="3_b1fl3"]
+[ext_resource type="Script" uid="uid://bvvf075il0pqf" path="res://Scripts/gamemanager.gd" id="4_juuv6"]
+[ext_resource type="Script" uid="uid://cddg1xr5hye1d" path="res://addons/MarchingSquaresTerrain/algorithm/terrain/marching_squares_terrain.gd" id="5_stenw"]
+[ext_resource type="Script" uid="uid://cql4d8s5t5xcx" path="res://addons/MarchingSquaresTerrain/algorithm/terrain/marching_squares_terrain_chunk.gd" id="6_pwtid"]
+[ext_resource type="Script" uid="uid://22l7ysgniux3" path="res://addons/MarchingSquaresTerrain/algorithm/grass/marching_squares_grass_planter.gd" id="7_abpp1"]
+[ext_resource type="PackedScene" uid="uid://dypa1efvya0xs" path="res://Scenes/光束/Light.tscn" id="9_60rvh"]
+[ext_resource type="PackedScene" uid="uid://4fyqk7kn3afw" path="res://Scenes/Stuff/tree.tscn" id="10_jqglh"]
+[ext_resource type="Script" uid="uid://djmaygs7fw4b0" path="res://Scenes/MainScene/open_panel_button.gd" id="11_13oi1"]
+[ext_resource type="Texture2D" uid="uid://c0c4dmsnu1nij" path="res://assets/icon/设置.png" id="11_cch0y"]
+[ext_resource type="Texture2D" uid="uid://dsicebeu5mua3" path="res://assets/icon/背包.png" id="11_grep8"]
+[ext_resource type="PackedScene" uid="uid://bvx84f5ysj22h" path="res://Scenes/UI/setting_panel.tscn" id="13_mobkq"]
+[ext_resource type="PackedScene" uid="uid://utf0u5pcobbi" path="res://Scenes/MainScene/loading_screen.tscn" id="15_n2iaj"]
+[ext_resource type="PackedScene" uid="uid://crtd0et3j7u6m" path="res://Scenes/UI/暂停.tscn" id="16_fd3ns"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_60rvh"]
+panorama = ExtResource("1_abpp1")
+energy_multiplier = 0.5
+
+[sub_resource type="Sky" id="Sky_juuv6"]
+sky_material = SubResource("PanoramaSkyMaterial_60rvh")
+
+[sub_resource type="Environment" id="Environment_b1fl3"]
+background_mode = 2
+sky = SubResource("Sky_juuv6")
+tonemap_mode = 3
+ssr_fade_in = 0.0016008277
+ssr_fade_out = 0.022097101
+ssao_enabled = true
+ssil_enabled = true
+glow_enabled = true
+glow_blend_mode = 0
+fog_mode = 1
+fog_density = 1.0
+adjustment_enabled = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_grep8"]
+bg_color = Color(0.6247044, 0.23947665, 0.104788, 1)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(0.972549, 0.8156863, 0.47058824, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0.21950102, 0.21950102, 0.21950102, 0.6)
+shadow_size = 2
+shadow_offset = Vector2(1.935, 2.005)
+
+[node name="Main" type="Node3D" unique_id=114336962]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=514256801]
+environment = SubResource("Environment_b1fl3")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=307417032]
+transform = Transform3D(0.15745044, -0.9731563, -0.16785793, 0.44393098, -0.08208484, 0.89229333, -0.88211954, -0.2150093, 0.41908994, -40.734932, 0, 13.429974)
+light_color = Color(0.8023928, 0.73013073, 1.1551381e-06, 1)
+light_energy = 3.022
+shadow_enabled = true
+shadow_opacity = 0.82
+shadow_blur = 0.62
+directional_shadow_split_1 = 0.0
+directional_shadow_blend_splits = true
+sky_mode = 1
+
+[node name="Player" parent="." unique_id=1918016100 instance=ExtResource("1_7rkev")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1969934, 2.2241943, -6.386257)
+metadata/_edit_group_ = true
+
+[node name="NPC" parent="." unique_id=708979446 instance=ExtResource("2_d5g0u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.487374, 0.67533624, -44.083477)
+metadata/_edit_group_ = true
+
+[node name="InventoryUI" parent="." unique_id=1985955230 instance=ExtResource("3_b1fl3")]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+
+[node name="GameManager" type="Node" parent="." unique_id=1457301342]
+script = ExtResource("4_juuv6")
+
+[node name="MarchingSquaresTerrain" type="Node3D" parent="." unique_id=963029051]
+script = ExtResource("5_stenw")
+data_directory = "res://Scenes/MainScene/main_TerrainData/MarchingSquaresTerrain_37530648"
+enable_runtime_texture_baking = false
+_storage_initialized = true
+animation_fps = 6
+grass_subdivisions = 5
+grass_size = Vector2(0.5, 0.5)
+texture_albedo_1 = Color(0.35686275, 0.54509807, 0.15686275, 1)
+texture_albedo_2 = Color(0.18431373, 0.4392157, 0.4, 1)
+texture_albedo_3 = Color(0.30625, 0.29411766, 0.42352942, 1)
+texture_albedo_4 = Color(0.17687988, 0.25044823, 0.5390625, 1)
+texture_albedo_5 = Color(0.49411762, 0.4335784, 0.29019606, 1)
+texture_scale_2 = 0.9
+texture_scale_3 = 0.9
+texture_scale_4 = 0.9
+texture_scale_5 = 0.9
+texture_scale_11 = 1.1
+metadata/_custom_type_script = "uid://cddg1xr5hye1d"
+
+[node name="Chunk (0, -1)" type="MeshInstance3D" parent="MarchingSquaresTerrain" unique_id=1108423247 node_paths=PackedStringArray("terrain_system")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -64)
+script = ExtResource("6_pwtid")
+terrain_system = NodePath("..")
+chunk_coords = Vector2i(0, -1)
+
+[node name="GrassPlanter" type="MultiMeshInstance3D" parent="MarchingSquaresTerrain/Chunk (0, -1)" unique_id=1734006395]
+cast_shadow = 0
+script = ExtResource("7_abpp1")
+
+[node name="Chunk (-1, -1)" type="MeshInstance3D" parent="MarchingSquaresTerrain" unique_id=1438803314 node_paths=PackedStringArray("terrain_system")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 0, -64)
+script = ExtResource("6_pwtid")
+terrain_system = NodePath("..")
+chunk_coords = Vector2i(-1, -1)
+
+[node name="GrassPlanter" type="MultiMeshInstance3D" parent="MarchingSquaresTerrain/Chunk (-1, -1)" unique_id=1496522777]
+cast_shadow = 0
+script = ExtResource("7_abpp1")
+
+[node name="Chunk (0, 0)" type="MeshInstance3D" parent="MarchingSquaresTerrain" unique_id=349460089 node_paths=PackedStringArray("terrain_system")]
+script = ExtResource("6_pwtid")
+terrain_system = NodePath("..")
+
+[node name="GrassPlanter" type="MultiMeshInstance3D" parent="MarchingSquaresTerrain/Chunk (0, 0)" unique_id=2140839526]
+cast_shadow = 0
+script = ExtResource("7_abpp1")
+
+[node name="Chunk (-1, 0)" type="MeshInstance3D" parent="MarchingSquaresTerrain" unique_id=1618064980 node_paths=PackedStringArray("terrain_system")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 0, 0)
+script = ExtResource("6_pwtid")
+terrain_system = NodePath("..")
+chunk_coords = Vector2i(-1, 0)
+
+[node name="GrassPlanter" type="MultiMeshInstance3D" parent="MarchingSquaresTerrain/Chunk (-1, 0)" unique_id=1743042994]
+cast_shadow = 0
+script = ExtResource("7_abpp1")
+
+[node name="LightLines" parent="." unique_id=1911198604 instance=ExtResource("9_60rvh")]
+transform = Transform3D(-0.45439234, -9.635924, 0.25493026, 8.4036875, -0.52102, -4.7147717, 4.7216587, -2.0639025e-07, 8.415963, 19.331758, 30.158161, 23.971685)
+metadata/_edit_group_ = true
+
+[node name="Tree" type="Node3D" parent="." unique_id=2100195835]
+
+[node name="Sprite3D" parent="Tree" unique_id=617814321 instance=ExtResource("10_jqglh")]
+transform = Transform3D(0.6058416, 0, 0, 0, 0.6674147, 0, 0, 0, 0.9254284, -6.3830953, 4.1641355, 5.115655)
+frame_progress = 0.6028935
+
+[node name="Sprite3D18" parent="Tree" unique_id=1895413040 instance=ExtResource("10_jqglh")]
+transform = Transform3D(0.6058416, 0, 0, 0, 0.6674147, 0, 0, 0, 0.9254284, 28.612194, 4.1641355, 14.69197)
+frame_progress = 0.6028935
+
+[node name="Sprite3D10" parent="Tree" unique_id=1708329791 instance=ExtResource("10_jqglh")]
+transform = Transform3D(0.6058416, 0, 0, 0, 0.6674147, 0, 0, 0, 0.9254284, -4.499268, 4.164136, 15.130537)
+frame_progress = 0.5232264
+
+[node name="Sprite3D19" parent="Tree" unique_id=1251386813 instance=ExtResource("10_jqglh")]
+transform = Transform3D(0.6058416, 0, 0, 0, 0.6674147, 0, 0, 0, 0.9254284, 26.66079, 4.164136, 6.603491)
+frame_progress = 0.5232264
+
+[node name="Sprite3D4" parent="Tree" unique_id=248497806 instance=ExtResource("10_jqglh")]
+transform = Transform3D(0.75468826, 0, 0, 0, 0.6674147, 0, 0, 0, 0.9254284, -9.232422, 4.1641355, 11.613847)
+frame_progress = 0.7088371
+
+[node name="Sprite3D22" parent="Tree" unique_id=302916213 instance=ExtResource("10_jqglh")]
+transform = Transform3D(0.75468826, 0, 0, 0, 0.6674147, 0, 0, 0, 0.9254284, 29.885654, 4.1641355, -2.4919453)
+frame_progress = 0.7088371
+
+[node name="Sprite3D23" parent="Tree" unique_id=2114612997 instance=ExtResource("10_jqglh")]
+transform = Transform3D(0.75468826, 0, 0, 0, 0.6674147, 0, 0, 0, 0.9254284, 37.90495, 4.1641355, 10.572295)
+frame_progress = 0.7088371
+
+[node name="Sprite3D5" parent="Tree" unique_id=1502767050 instance=ExtResource("10_jqglh")]
+transform = Transform3D(0.75468826, 0, 0, 0, 0.6674147, 0, 0, 0, 0.9254284, -6.8465166, 4.1641355, -2.977994)
+frame_progress = 0.7088371
+
+[node name="Sprite3D2" parent="Tree" unique_id=2079363992 instance=ExtResource("10_jqglh")]
+transform = Transform3D(0.7865211, 0, 0, 0, 0.68404794, 0, 0, 0, 0.9254284, 15.295443, 4.1641355, 5.115655)
+frame_progress = 0.90073025
+
+[node name="Sprite3D17" parent="Tree" unique_id=374049900 instance=ExtResource("10_jqglh")]
+transform = Transform3D(0.7865211, 0, 0, 0, 0.68404794, 0, 0, 0, 0.9254284, 14.508745, 4.1641355, 2.931221)
+frame_progress = 0.90073025
+
+[node name="Sprite3D8" parent="Tree" unique_id=743965162 instance=ExtResource("10_jqglh")]
+transform = Transform3D(0.7865211, 0, 0, 0, 0.68404794, 0, 0, 0, 0.9254284, 14.790127, 4.1641355, 9.950431)
+frame_progress = 0.90073025
+
+[node name="Sprite3D20" parent="Tree" unique_id=1460699270 instance=ExtResource("10_jqglh")]
+transform = Transform3D(0.7865211, 0, 0, 0, 0.68404794, 0, 0, 0, 0.9254284, 24.740849, 4.1641355, 12.028959)
+frame_progress = 0.90073025
+
+[node name="Sprite3D21" parent="Tree" unique_id=493769895 instance=ExtResource("10_jqglh")]
+transform = Transform3D(0.7865211, 0, 0, 0, 0.68404794, 0, 0, 0, 0.9254284, 24.740849, 4.1641355, 12.028959)
+frame_progress = 0.90073025
+
+[node name="Sprite3D9" parent="Tree" unique_id=2005728724 instance=ExtResource("10_jqglh")]
+transform = Transform3D(0.7865211, 0, 0, 0, 0.68404794, 0, 0, 0, 0.9254284, 13.881683, 4.1641355, 14.944182)
+frame_progress = 0.90073025
+
+[node name="Sprite3D7" parent="Tree" unique_id=1792027119 instance=ExtResource("10_jqglh")]
+transform = Transform3D(0.7865211, 0, 0, 0, 0.68404794, 0, 0, 0, 0.9254284, -5.701475, 4.1641355, -9.038505)
+frame_progress = 0.90073025
+
+[node name="Sprite3D16" parent="Tree" unique_id=414552350 instance=ExtResource("10_jqglh")]
+transform = Transform3D(0.7865211, 0, 0, 0, 0.68404794, 0, 0, 0, 0.9254284, 26.57168, 4.1641355, -20.232908)
+frame_progress = 0.90073025
+
+[node name="Sprite3D11" parent="Tree" unique_id=1483241422 instance=ExtResource("10_jqglh")]
+transform = Transform3D(0.7865211, 0, 0, 0, 0.68404794, 0, 0, 0, 0.9254284, -3.264505, 4.1641355, -15.405668)
+frame_progress = 0.90073025
+
+[node name="Sprite3D12" parent="Tree" unique_id=2008730922 instance=ExtResource("10_jqglh")]
+transform = Transform3D(0.7865211, 0, 0, 0, 0.68404794, 0, 0, 0, 0.9254284, -22.826433, 4.1641355, -12.993865)
+frame_progress = 0.90073025
+
+[node name="Sprite3D13" parent="Tree" unique_id=1984000647 instance=ExtResource("10_jqglh")]
+transform = Transform3D(0.7865211, 0, 0, 0, 0.68404794, 0, 0, 0, 0.9254284, 4.034178, 4.1641355, -23.793606)
+frame_progress = 0.90073025
+
+[node name="Sprite3D14" parent="Tree" unique_id=1599146938 instance=ExtResource("10_jqglh")]
+transform = Transform3D(0.7865211, 0, 0, 0, 0.68404794, 0, 0, 0, 0.9254284, 14.581377, 4.1641355, -19.562252)
+frame_progress = 0.90073025
+
+[node name="Sprite3D15" parent="Tree" unique_id=1631381379 instance=ExtResource("10_jqglh")]
+transform = Transform3D(0.58713657, 0, 0, 0, 0.6236302, 0, 0, 0, 0.9254284, 7.519228, 8.108086, -12.60487)
+frame_progress = 0.0
+
+[node name="Sprite3D6" parent="Tree" unique_id=779154058 instance=ExtResource("10_jqglh")]
+transform = Transform3D(0.7865211, 0, 0, 0, 0.68404794, 0, 0, 0, 0.9254284, -17.064375, 4.1641355, -6.017127)
+frame_progress = 0.90073025
+
+[node name="Sprite3D3" parent="Tree" unique_id=1995938551 instance=ExtResource("10_jqglh")]
+transform = Transform3D(0.7366219, 0, 0, 0, 0.74466527, 0, 0, 0, 0.9254284, -10.334448, 4.1641335, -12.050513)
+frame_progress = 0.90073025
+
+[node name="OpenPanelButton" type="Control" parent="." unique_id=1774575140 node_paths=PackedStringArray("settingpanel", "packpanel")]
+layout_mode = 3
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+grow_vertical = 2
+script = ExtResource("11_13oi1")
+settingpanel = NodePath("../SettingPanel")
+packpanel = NodePath("../InventoryUI")
+
+[node name="PanelContainer" type="PanelContainer" parent="OpenPanelButton" unique_id=1452075457]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -163.0
+offset_right = 394.0
+offset_bottom = 231.0
+grow_vertical = 2
+scale = Vector2(0.11, 0.11)
+theme_override_styles/panel = SubResource("StyleBoxFlat_grep8")
+metadata/_edit_group_ = true
+
+[node name="设置Button" type="Button" parent="OpenPanelButton/PanelContainer" unique_id=541289031]
+layout_mode = 2
+toggle_mode = true
+icon = ExtResource("11_cch0y")
+flat = true
+
+[node name="PanelContainer2" type="PanelContainer" parent="OpenPanelButton" unique_id=894037792]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -118.0
+offset_right = 402.0
+offset_bottom = 284.0
+grow_vertical = 2
+scale = Vector2(0.11, 0.11)
+theme_override_styles/panel = SubResource("StyleBoxFlat_grep8")
+metadata/_edit_group_ = true
+
+[node name="背包Button" type="Button" parent="OpenPanelButton/PanelContainer2" unique_id=776828296]
+layout_mode = 2
+toggle_mode = true
+icon = ExtResource("11_grep8")
+flat = true
+
+[node name="SettingPanel" parent="." unique_id=974679536 node_paths=PackedStringArray("Shadow") instance=ExtResource("13_mobkq")]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+Shadow = NodePath("../DirectionalLight3D")
+
+[node name="LoadingScreen" parent="." unique_id=772718159 instance=ExtResource("15_n2iaj")]
+
+[node name="Control" parent="." unique_id=717738861 instance=ExtResource("16_fd3ns")]
+visible = false
+
+[connection signal="mouse_entered" from="OpenPanelButton/PanelContainer" to="OpenPanelButton" method="_on_panel_container_mouse_entered_setting"]
+[connection signal="mouse_exited" from="OpenPanelButton/PanelContainer" to="OpenPanelButton" method="_on_panel_container_mouse_exited"]
+[connection signal="mouse_entered" from="OpenPanelButton/PanelContainer/设置Button" to="OpenPanelButton" method="_on_设置button_mouse_entered"]
+[connection signal="mouse_exited" from="OpenPanelButton/PanelContainer/设置Button" to="OpenPanelButton" method="_on_设置button_mouse_exited"]
+[connection signal="pressed" from="OpenPanelButton/PanelContainer/设置Button" to="OpenPanelButton" method="_on_设置button_pressed"]
+[connection signal="mouse_entered" from="OpenPanelButton/PanelContainer2/背包Button" to="OpenPanelButton" method="_on_背包button_mouse_entered"]
+[connection signal="mouse_exited" from="OpenPanelButton/PanelContainer2/背包Button" to="OpenPanelButton" method="_on_背包button_mouse_exited"]
+[connection signal="pressed" from="OpenPanelButton/PanelContainer2/背包Button" to="OpenPanelButton" method="_on_背包button_pressed"]

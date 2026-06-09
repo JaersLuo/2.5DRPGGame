@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://cbxumvytm4nid"]
+
+[ext_resource type="Script" uid="uid://cvfqolfy3b5gr" path="res://Scripts/read_json.gd" id="1_agsmp"]
+[ext_resource type="Texture2D" uid="uid://b6pv6s2y6vfnk" path="res://icon.svg" id="1_o85vb"]
+
+[node name="Dialog" type="Control" unique_id=1792319118]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_agsmp")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1214025836]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -284.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=964469122]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+metadata/_edit_group_ = true
+
+[node name="LeftPlayerAvatar" type="TextureRect" parent="VBoxContainer/MarginContainer" unique_id=1748601061]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 2
+texture = ExtResource("1_o85vb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RightNPCAvatar" type="TextureRect" parent="VBoxContainer/MarginContainer" unique_id=1878277562]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 8
+texture = ExtResource("1_o85vb")
+expand_mode = 1
+stretch_mode = 5
+flip_v = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1020895548]
+layout_mode = 2
+
+[node name="Dialog" type="Panel" parent="VBoxContainer/HBoxContainer" unique_id=1098678855]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer/Dialog" unique_id=1029867869]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 35.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 25
+
+[node name="PlayerName" type="Label" parent="VBoxContainer/HBoxContainer/Dialog/MarginContainer" unique_id=743393341]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "玩家名称"
+
+[node name="NPCName" type="Label" parent="VBoxContainer/HBoxContainer/Dialog/MarginContainer" unique_id=1013625631]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "NPC名称"
+horizontal_alignment = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer/HBoxContainer/Dialog" unique_id=1453967537]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 15
+
+[node name="DialogContent" type="Label" parent="VBoxContainer/HBoxContainer/Dialog/MarginContainer2" unique_id=35927844]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "内容Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 2050"
+autowrap_mode = 3

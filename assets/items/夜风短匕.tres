@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://d4nn2d6af05dc"]
+
+[ext_resource type="Texture2D" uid="uid://w5n61uja7n3o" path="res://assets/icon/Item_atlas_texture.tres" id="1_hh5d4"]
+[ext_resource type="Script" uid="uid://b34pphqhtt564" path="res://Scripts/Inventory/item_data.gd" id="2_dhmlu"]
+
+[resource]
+script = ExtResource("2_dhmlu")
+id = "3"
+name = "夜风短匕"
+icon = ExtResource("1_hh5d4")
+description = "攻速极快，暴击时触发短暂移速提升"
+metadata/_custom_type_script = "uid://b34pphqhtt564"
